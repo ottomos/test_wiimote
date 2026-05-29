@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "espressif.esp-idf-extension"
+    ],
+    "unwantedRecommendations": [
+        "platformio.platformio-ide",
+        "ms-vscode.cpptools-extension-pack"
+    ]
+}

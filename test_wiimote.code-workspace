@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "name": "project",
+      "path": "."
+    },
+    {
+      "name": "firmware (ESP-IDF)",
+      "path": "ESP"
+    }
+  ],
+  "settings": {
+    "idf.extensionActivationMode": "always",
+    "idf.projectPath": "${workspaceFolder:firmware (ESP-IDF)}",
+    "idf.buildPath": "${workspaceFolder:firmware (ESP-IDF)}/build",
+    "idf.espIdfPath": "/home/ottomos/.espressif/v6.0.1/esp-idf",
+    "idf.toolsPath": "/home/ottomos/.espressif/tools",
+    "idf.pythonInstallPath": "/home/ottomos/.espressif/tools/python/v6.0.1/venv/bin/python",
+    "idf.customExtraVars": {
+      "IDF_TARGET": "esp32c3"
+    },
+    "idf.flashType": "UART",
+    "idf.currentSetup": "/home/ottomos/.espressif/v6.0.1/esp-idf"
+  }
+}

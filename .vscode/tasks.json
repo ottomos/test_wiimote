@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ESP-IDF: Build",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                ". ~/.espressif/tools/activate_idf_v6.0.1.sh && cd ~/Documents/test_wiimote/ESP && idf.py build"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "ESP-IDF: Flash + Monitor",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                ". ~/.espressif/tools/activate_idf_v6.0.1.sh && cd ~/Documents/test_wiimote/ESP && idf.py -p /dev/ttyACM0 flash monitor"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

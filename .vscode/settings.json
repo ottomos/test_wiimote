@@ -1,0 +1,33 @@
+{
+  "idf.extensionActivationMode": "always",
+  "idf.projectPath": "/home/ottomos/Documents/test_wiimote/ESP",
+  "idf.buildPath": "/home/ottomos/Documents/test_wiimote/ESP/build",
+  "idf.espIdfPath": "/home/ottomos/.espressif/v6.0.1/esp-idf",
+  "idf.toolsPath": "/home/ottomos/.espressif/tools",
+  "idf.pythonInstallPath": "/home/ottomos/.espressif/tools/python/v6.0.1/venv/bin/python",
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32c3"
+  },
+  "idf.flashType": "UART",
+  "idf.currentSetup": "/home/ottomos/.espressif/v6.0.1/esp-idf",
+  "files.associations": {
+    "*.h": "c",
+    "*.cpp": "cpp"
+  },
+  "files.exclude": {
+    "**/ESP/build": true,
+    "build": true
+  },
+  "search.exclude": {
+    "**/ESP/build": true,
+    "**/.pio": true,
+    "build": true
+  },
+  "clangd.path": "/home/ottomos/.espressif/tools/esp-clang/esp-20.1.1_20250829/esp-clang/bin/clangd",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=/home/ottomos/Documents/test_wiimote/ESP/build"
+  ],
+  "idf.port": "/dev/ttyACM0"
+}
