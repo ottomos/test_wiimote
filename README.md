@@ -63,12 +63,50 @@ On boot, serial log shows the device IP. Dolphin must use **that IP**, not `127.
 
 ## Dolphin setup
 
-1. **Options → Controller Settings → Alternate Input Sources**
-   - Enable, add **ESP32 IP:26760**
-2. **Wii Remote 1** → **Emulated Wii Remote** → **Configure**
-   - **Device:** `DSUClient/0/...`
-   - **Extension:** None
-3. Map inputs from the DSU client:
+Dolphin cannot learn the ESP32 IP from a profile — you add the server once. Button/motion/IR mappings can be loaded from a **Wiimote profile** in this repo.
+
+### 1. Add the DSU server (once per PC)
+
+**Options → Controller Settings → Alternate Input Sources**
+
+- Enable **Alternate Input Sources**
+- **Add** → `YOUR_ESP32_IP:26760`
+- **Description:** `ESP32` (must match the profile if you use `mini_mote.ini`)
+
+Firmware must be running; check serial log for the IP.
+
+### 2. Install the Wiimote profile
+
+Copy one of these into Dolphin’s Wiimote profiles folder:
+
+| File | Use when Device shows |
+|------|------------------------|
+| `configs/dolphin/mini_mote.ini` | `DSUClient/0/ESP32` |
+| `configs/dolphin/mini_mote_slot0.ini` | `DSUClient/0/` (no description suffix) |
+
+**Linux:**
+
+```bash
+mkdir -p ~/.local/share/dolphin-emu/Config/Profiles/Wiimote
+cp configs/dolphin/mini_mote.ini ~/.local/share/dolphin-emu/Config/Profiles/Wiimote/
+```
+
+**Windows:** `%USERPROFILE%\Documents\Dolphin Emulator\Config\Profiles\Wiimote\`  
+**macOS:** `~/Library/Application Support/Dolphin/Config/Profiles/Wiimote/`
+
+### 3. Load the profile
+
+**Wii Remote 1 → Emulated Wii Remote → Configure**
+
+- **Extension:** None
+- **Profile:** type `mini_mote` (or `mini_mote_slot0`) → **Load**
+- **Device:** pick `DSUClient/0/ESP32` (must match the `.ini` you copied)
+
+That applies all button, D-Pad, IR cursor, accelerometer, and gyro mappings — no manual **Detect Input** per field.
+
+### Manual mapping (fallback)
+
+If the profile Device string does not match your DSU client name, edit the `Device = …` line in the `.ini`, or map by hand:
 
 | Wii Remote | DSU input |
 |------------|-----------|
@@ -79,21 +117,28 @@ On boot, serial log shows the device IP. Dolphin must use **that IP**, not `127.
 | − | Share |
 | + | Options |
 | Home | PS |
-| D-Pad Up/Down/Left/Right | Pad N / S / W / E |
+| D-Pad | Pad N / S / W / E |
 | IR pointer | Cursor X± / Y± |
-| Motion | Accel Up/Down/…, Gyro Pitch/Roll/Yaw |
-
-Fake buttons cycle every **2 seconds** — use **Detect Input** and wait, or watch the red highlight in the DSU input list.
+| Motion | Accel … / Gyro … |
 
 See `src/DSU_Dolphin_Wiimote.md` for more detail.
 
-## Python reference
+## Python simulator
+
+Matches the ESP firmware packet layout (80-byte DSU pad data, motion, IR touch, 2 s button cycle):
 
 ```bash
 python src/test_gui_dsu.py
 ```
 
-Runs a local DSU server on port 26760 with a GUI to inspect button bitmasks. Useful before flashing firmware or when debugging packet layout.
+**Test with `mini_mote.ini` on the same PC:**
+
+1. Run the script (listens on `0.0.0.0:26760`).
+2. Dolphin → **Alternate Input Sources** → Add **`127.0.0.1:26760`**, description **`ESP32`**.
+3. Copy `configs/dolphin/mini_mote.ini` into Dolphin’s Wiimote profiles folder → **Load** profile `mini_mote`.
+4. **Device:** `DSUClient/0/ESP32`.
+
+Uncheck **Automatic button cycle** in the GUI to map individual bits manually (diagnostic mode).
 
 ## Design notes
 

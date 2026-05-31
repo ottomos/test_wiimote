@@ -16,3 +16,6 @@ ESP/dependencies.lock
 
 # Local secrets — do not commit
 ESP/main/wifi_pass.h
+
+# Local session notes — not for the repo
+TALK_SUMMARY.md
